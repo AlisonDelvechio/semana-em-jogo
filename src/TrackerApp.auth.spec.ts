@@ -338,3 +338,70 @@ it('shows only Pacientes to someone who follows people and has no goals', async 
     localStorage.removeItem('semana-em-jogo-metas-proprias')
   }
 })
+it('shows one loading screen at startup instead of flashing the login or the patient tabs', async () => {
+  let resolveSession!: (value: unknown) => void
+  mocks.getSession.mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        resolveSession = resolve
+      }),
+  )
+  let finishLoad!: (result: unknown) => void
+  mocks.load.mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finishLoad = resolve
+      }),
+  )
+  mocks.loadCare.mockResolvedValue({
+    sharing: [],
+    following: [
+      {
+        id: 'link',
+        owner_id: 'patient',
+        viewer_id: 'u',
+        owner_name: 'paciente@exemplo.com',
+        viewer_name: 'user@example.test',
+        created_at: '2026-11-09T12:00:00Z',
+        goalIds: ['diet'],
+      },
+    ],
+    invites: [],
+  })
+  localStorage.removeItem('semana-em-jogo-metas-proprias')
+  const wrapper = mount(TrackerApp)
+  try {
+    // The saved session is still being checked: no login screen.
+    await flushPromises()
+    expect(wrapper.find('.app-loading').exists()).toBe(true)
+    expect(wrapper.find('.auth-layout').exists()).toBe(false)
+    resolveSession({ data: { session }, error: null })
+    // Session found, records still loading: no navigation yet.
+    await flushPromises()
+    expect(wrapper.find('.app-loading').exists()).toBe(true)
+    expect(wrapper.find('.mobile-nav').exists()).toBe(false)
+    expect(wrapper.find('.sidebar').exists()).toBe(false)
+    finishLoad({ goals: [], completions: [], history: [], dayDetails: [] })
+    await flushPromises()
+    expect(wrapper.find('.app-loading').exists()).toBe(false)
+    // A professional with no goals of their own lands directly on Pacientes.
+    expect(wrapper.findAll('.sidebar .nav-button').map((button) => button.text())).toEqual([
+      'Pacientes',
+    ])
+  } finally {
+    wrapper.unmount()
+    localStorage.removeItem('semana-em-jogo-metas-proprias')
+  }
+})
+it('goes straight to the login screen when there is no saved session', async () => {
+  mocks.getSession.mockResolvedValue({ data: { session: null }, error: null })
+  const wrapper = mount(TrackerApp)
+  try {
+    await flushPromises()
+    expect(wrapper.find('.app-loading').exists()).toBe(false)
+    expect(wrapper.find('.auth-layout').exists()).toBe(true)
+    expect(mocks.load).not.toHaveBeenCalled()
+  } finally {
+    wrapper.unmount()
+  }
+})

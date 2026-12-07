@@ -69,6 +69,16 @@ function finishRecovery(changed: boolean) {
 const tab = ref<'week' | 'month' | 'goals' | 'patients'>('week')
 const loading = ref(true),
   busy = ref(false)
+// Startup: until the saved session is checked and the first records arrive, show a single
+// loading screen. Otherwise the login screen (and, for professionals, the patient tabs)
+// would flash before the right screen.
+const authChecked = ref(!supabase)
+const firstLoadDone = ref(false)
+const starting = computed(
+  () =>
+    !authChecked.value ||
+    ((!cloudEnabled || Boolean(session.value)) && !recovering.value && !firstLoadDone.value),
+)
 const { darkMode, toggleTheme } = useTheme()
 
 // Feedback messages. Any new text resets the error flag; errorMessage sets it again.
@@ -183,6 +193,7 @@ let pendingToggles = 0
 function clearData() {
   refreshVersion++
   openedOnce = false
+  firstLoadDone.value = false
   care.value = null
   goals.value = []
   completions.value = []
@@ -210,7 +221,10 @@ async function refresh({ silent = false } = {}) {
   } catch (error) {
     if (version === refreshVersion && !disposed && !silent) errorMessage(error)
   } finally {
-    if (version === refreshVersion && !disposed && !silent) loading.value = false
+    if (version === refreshVersion && !disposed && !silent) {
+      loading.value = false
+      firstLoadDone.value = true
+    }
   }
 }
 // ===== Read-only sharing with a professional (migration 012) =====
@@ -470,6 +484,7 @@ onMounted(async () => {
     if (disposed) return
     if (error) errorMessage(error)
     session.value = data.session
+    authChecked.value = true
     // An expired or already used email link comes back with an error in the address.
     if (authRedirect.error && !data.session) {
       message.value = authErrorMessage(authRedirect.error)
@@ -532,7 +547,7 @@ onUnmounted(() => {
           <Sun v-if="darkMode" :size="19" aria-hidden="true" />
           <Moon v-else :size="19" aria-hidden="true" />
         </button>
-        <div v-if="(!cloudEnabled || session) && !recovering" class="profile-corner">
+        <div v-if="(!cloudEnabled || session) && !recovering && !starting" class="profile-corner">
           <div class="profile-avatar" aria-hidden="true">{{ session ? profileInitials : 'V' }}</div>
           <div class="profile-copy">
             <strong>{{ profileName }}</strong
@@ -552,7 +567,7 @@ onUnmounted(() => {
       </div>
     </header>
     <nav
-      v-if="(!cloudEnabled || session) && !recovering && !professionalOnly"
+      v-if="(!cloudEnabled || session) && !recovering && !starting && !professionalOnly"
       class="mobile-nav"
       :inert="hasOverlay"
       aria-label="Navegação principal"
@@ -591,8 +606,9 @@ onUnmounted(() => {
         <Users :size="19" /> <span>Pacientes</span>
       </button>
     </nav>
+    <div v-if="starting" role="status" class="loading app-loading">Carregando...</div>
     <AuthView
-      v-if="cloudEnabled && !session"
+      v-else-if="cloudEnabled && !session"
       v-model:message="message"
       :hint="
         pendingInvite ? 'Entre ou crie sua conta para aceitar o convite de acompanhamento.' : ''
