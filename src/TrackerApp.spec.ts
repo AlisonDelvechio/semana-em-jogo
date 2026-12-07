@@ -158,6 +158,10 @@ it('edits the allowance and saves a compliant day with an optional free meal on 
     expect(isGoalDone(data.goals[0]!, data.dayDetails[0]!.local_date, [], data.dayDetails)).toBe(
       true,
     )
+    // The week card marks the day that used a free meal.
+    expect(wrapper.findAll('.days-grid .free-meal-tag').map((tag) => tag.text())).toEqual([
+      '1 refeição livre',
+    ])
   } finally {
     wrapper.unmount()
   }

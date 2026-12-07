@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Goal, GoalDayDetail, GoalInput, MealAdherence } from '../types'
-import { freeMealUsage, goalForDate, isGoalDone, isMealAllowed, weekStats } from './dates'
+import {
+  freeMealUsage,
+  freeMealsOnDay,
+  goalForDate,
+  isGoalDone,
+  isMealAllowed,
+  weekStats,
+} from './dates'
 import { monthStats } from './month'
 import { createGoal, importGoalBackup, loadData, saveDayDetail, updateGoal } from './data'
 import { parseGoalBackup } from './backup'
@@ -261,5 +268,16 @@ describe('refeições livres opcionais', () => {
       new Date(2026, 9, 16),
     )
     expect(() => parseGoalBackup(csv)).toThrow(/Correção de limite inválida/)
+  })
+
+  it('marks the days that used free meals and the ones past the limit', () => {
+    const details = [
+      detail('2026-10-12', 'free'),
+      detail('2026-10-13'),
+      detail('2026-10-14', 'free', 'free'),
+    ]
+    expect(freeMealsOnDay(goal, '2026-10-12', details)).toEqual({ count: 1, overLimit: 0 })
+    expect(freeMealsOnDay(goal, '2026-10-13', details)).toEqual({ count: 0, overLimit: 0 })
+    expect(freeMealsOnDay(goal, '2026-10-14', details)).toEqual({ count: 2, overLimit: 1 })
   })
 })

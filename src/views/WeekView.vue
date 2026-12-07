@@ -18,6 +18,7 @@ import {
   checklistOptionsForDate,
   countsForDay,
   freeMealUsage,
+  freeMealsOnDay,
   fullWeekdays,
   isGoalDone,
   isMealAllowed,
@@ -142,6 +143,15 @@ const weeklyFoodAllowances = computed(() => {
     return { goal, used, limit, excess: Math.max(0, used - limit) }
   })
 })
+const freeMealsTag = (goal: Goal, date: Date) => {
+  if (goal.category !== 'alimentacao') return null
+  const { count, overLimit } = freeMealsOnDay(goal, localKey(date), props.dayDetails)
+  if (!count) return null
+  return {
+    text: `${count === 1 ? '1 refeição livre' : `${count} refeições livres`}${overLimit ? ' · além do limite' : ''}`,
+    overLimit: overLimit > 0,
+  }
+}
 const isDone = (goal: Goal, date: Date) =>
   isGoalDone(goal, localKey(date), props.completions, props.dayDetails)
 const detailFor = (goal: Goal, date: Date) =>
@@ -364,7 +374,12 @@ const taskSummary = (goal: Goal, date: Date) => {
               @click="emit('openDay', date)"
             >
               <span class="task-title"
-                >{{ goal.title }}<small>{{ taskSummary(goal, date) }}</small></span
+                >{{ goal.title }}<small>{{ taskSummary(goal, date) }}</small
+                ><span
+                  v-if="freeMealsTag(goal, date)"
+                  :class="['free-meal-tag', { 'over-limit': freeMealsTag(goal, date)!.overLimit }]"
+                  >{{ freeMealsTag(goal, date)!.text }}</span
+                ></span
               >
             </button>
             <span class="task-category-icon" :class="goal.category" aria-hidden="true"
