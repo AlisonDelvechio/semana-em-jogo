@@ -2583,3 +2583,11 @@ html[data-theme='dark'] .overview-period select {
     align-items: flex-start;
   }
 }
+
+/* Startup screen while the saved session and the first records load. */
+.app-loading {
+  min-height: calc(100vh - 74px);
+  display: grid;
+  place-items: center;
+  color: var(--ui-muted);
+}
