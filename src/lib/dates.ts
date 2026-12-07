@@ -106,6 +106,14 @@ export function freeMealUsage(goal: Goal, day: string, details: GoalDayDetail[])
   return { used, limit, excess: Math.max(0, used - limit) }
 }
 
+// Free meals recorded on one day, and how many of them went past the weekly limit.
+export function freeMealsOnDay(goal: Goal, day: string, details: GoalDayDetail[]) {
+  const week = freeMealsInWeek(goal, day, details)
+  const limit = freeMealLimit(goal, day, details)
+  const onDay = week.map((entry, index) => ({ ...entry, index })).filter((e) => e.day === day)
+  return { count: onDay.length, overLimit: onDay.filter(({ index }) => index >= limit).length }
+}
+
 // An explicit correction only changes the selected date. Goal edits still use history.
 function freeMealLimit(goal: Goal, day: string, details: GoalDayDetail[]) {
   return (

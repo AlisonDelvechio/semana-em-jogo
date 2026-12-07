@@ -55,6 +55,7 @@ Cada meta de alimentação permite de 0 a 84 refeições livres por semana (segu
 - **Cards dos dias:** cada meta mostra estado e contagem (refeições válidas, itens ou idas). Hoje tem destaque de fundo e borda.
 - **Marcar direto:** em metas simples (treino ou Outro, sem checklist), o check do card marca e desmarca o dia na hora, sem abrir o registro. Metas com refeições ou itens abrem o registro do dia ao tocar no nome.
 - **Refeições livres da semana:** resumo de uso por meta, antes dos cards.
+- **Dia com refeição livre:** no card do dia, a meta alimentar ganha um selo ("1 refeição livre", "2 refeições livres"). Se alguma passou do limite semanal, o selo fica vermelho e diz "além do limite".
 - **Celular:** uma faixa com os sete dias escolhe qual card exibir; a semana atual abre no dia de hoje.
 
 ### Análise

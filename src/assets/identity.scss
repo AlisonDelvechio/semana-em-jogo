@@ -1337,6 +1337,25 @@ html[data-theme='dark'] {
   --ui-free-border: #9a7d50;
 }
 
+/* Week card: marks the days that used free meals. */
+.free-meal-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--ui-free-border);
+  border-radius: 999px;
+  background: var(--ui-free-bg);
+  color: var(--ui-free);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.free-meal-tag.over-limit {
+  border-color: var(--ui-danger-border);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger);
+}
+
 /* Inline messages (reference: red border with an alert icon). */
 .inline-alert {
   display: flex;
