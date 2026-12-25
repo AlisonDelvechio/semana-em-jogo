@@ -3,8 +3,10 @@ import confirmSource from './ConfirmDialog.vue?raw'
 import { compileStyle, parse } from '@vue/compiler-sfc'
 import { expect, it } from 'vitest'
 
+// Colors come from the theme tokens (identity.scss), so these components need no dark
+// overrides, and none of their rules can leak to the whole document.
 it.each(['AppNotice', 'ConfirmDialog'])(
-  'keeps %s dark styles on the component instead of the document',
+  'keeps %s colors on theme tokens, without document-wide dark rules',
   (name) => {
     const source = name === 'AppNotice' ? noticeSource : confirmSource
     const { descriptor } = parse(source)
@@ -16,10 +18,7 @@ it.each(['AppNotice', 'ConfirmDialog'])(
     })
     expect(css.errors).toEqual([])
     expect(css.code).not.toMatch(/html\[data-theme=['"]?dark['"]?\]\s*\{/)
-    expect(css.code).toContain(
-      name === 'AppNotice'
-        ? "html[data-theme='dark'] .app-notice"
-        : "html[data-theme='dark'] .confirmation-dialog p",
-    )
+    expect(css.code).not.toMatch(/#[0-9a-f]{3,8}\b|:\s*(white|black)\b/i)
+    expect(css.code).toContain('var(--ui-')
   },
 )

@@ -50,13 +50,17 @@ Cada meta de alimentação permite de 0 a 84 refeições livres por semana (segu
 
 ## Semana
 
-- **Resumos:** Hoje, Semana e Mês, nessa ordem. **Hoje** mostra refeições contabilizadas, atividades do dia e idas restantes das metas semanais, com atalho para registrar a data atual.
+- **Resumos:** Hoje, Semana e Mês, nessa ordem (no celular, veja abaixo). **Hoje** mostra refeições contabilizadas, atividades do dia e idas restantes das metas semanais, com atalho para registrar a data atual.
 - **Percentual:** o destaque considera só o que estava previsto até o dia exibido; o total da semana completa fica abaixo.
 - **Cards dos dias:** cada meta mostra estado e contagem (refeições válidas, itens ou idas). Hoje tem destaque de fundo e borda.
 - **Marcar direto:** em metas simples (treino ou Outro, sem checklist), o check do card marca e desmarca o dia na hora, sem abrir o registro. Metas com refeições ou itens abrem o registro do dia ao tocar no nome.
 - **Refeições livres da semana:** resumo de uso por meta, antes dos cards.
 - **Dia com refeição livre:** no card do dia, a meta alimentar ganha um selo ("1 refeição livre", "2 refeições livres"). Se alguma passou do limite semanal, o selo fica vermelho e diz "além do limite".
 - **Celular:** uma faixa com os sete dias escolhe qual card exibir; a semana atual abre no dia de hoje.
+  - O card do dia vem logo depois da faixa, na primeira tela. Os cards Semana e Mês ficam abaixo dele, e o card Hoje não aparece (o card do dia já mostra o mesmo, e **Voltar para hoje** leva de volta à data atual).
+  - O resumo de refeições livres vira uma linha ("Dieta · livres 3 de 2 · 1 além do limite"), vermelha quando passa do limite.
+  - Deslizar o card do dia para os lados vai para o dia seguinte ou anterior, também atravessando para a semana vizinha. Um gesto mais vertical que horizontal continua sendo rolagem.
+  - Em telas de até 380 px, os sete dias cabem na faixa sem rolagem lateral.
 
 ### Análise
 
@@ -131,8 +135,10 @@ Para que sua nutricionista (ou outro profissional) acompanhe seus registros. Req
 ## Interface e acessibilidade
 
 - Tema claro e escuro, seguindo o sistema até você escolher um. A paleta em verde floresta (superfícies `#203128`, destaque sálvia `#b9dca4`, texto `#14201b` nos botões principais) está em `src/assets/identity.scss`.
+- Todas as cores dos estilos vêm de tokens (`--ui-*`, `--chart-*`) definidos para os dois temas em `src/assets/identity.scss`; o teste `src/assets/tokens.spec.ts` recusa cores fixas fora dessas definições. O relatório impresso (PDF) é um documento à parte, sempre claro, e mantém as próprias cores.
 - Modais com foco inicial, foco preso dentro do diálogo, fechamento por Escape e retorno ao controle de origem. Confirmações iniciam em **Cancelar**.
 - Áreas de toque de pelo menos 44 px e checks de 22 px. Tarefas concluídas mostram check e "Concluída", também no nome acessível.
 - No celular, a navegação fica fixa na base respeitando a área segura, os modais abrem como painéis a partir da base e cada troca de menu começa no topo. Em telas muito estreitas, o calendário rola internamente para preservar os alvos de toque.
+- **App instalável:** o site tem manifesto, ícones e um service worker (`public/sw.js`), então pode ser adicionado à tela inicial do celular e abre em tela cheia. O service worker guarda só os arquivos do próprio site: páginas vêm primeiro da rede (uma publicação nova aparece na hora) e, sem internet, abre a última versão salva. Pedidos ao Supabase e qualquer gravação vão sempre direto para a rede, e nenhum registro fica guardado nele. Só é registrado na versão publicada, não no `npm run dev`.
 - Mensagens de sucesso e erro podem ser fechadas e seguem o tema. Erros dentro de formulários aparecem em uma caixa com borda vermelha e ícone de alerta.
 - Textos atendem ao contraste mínimo WCAG AA (4,5:1) nos dois temas. No tema claro, o texto secundário usa `--ui-muted` e o verde de destaque usa `--ui-accent-text`.

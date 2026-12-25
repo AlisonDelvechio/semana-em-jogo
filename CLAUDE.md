@@ -36,7 +36,7 @@ Stack: Vue 3 (`<script setup>` + TS), Vite, SCSS, Vitest (jsdom), Supabase (Post
   - Toda migration nova ganha teste em `src/migrations.spec.ts` e uma linha na tabela do README.
   - Só aplique em produção no Supabase (projeto `xeteuvtbabyuvfoykffq`) com confirmação explícita.
 - CSP rígida (`netlify.toml`, `script-src 'self'`): nada de script ou handler inline, nem no popup de impressão.
-- Cores só via tokens de `identity.scss` (`--ui-*`, `--chart-*`), com contraste AA nos temas claro e escuro.
+- Cores só via tokens de `identity.scss` (`--ui-*`, `--chart-*`), com contraste AA nos temas claro e escuro. O teste `src/assets/tokens.spec.ts` recusa cores fixas fora das definições de token.
 - Semanas pertencem ao mês da sua segunda-feira. Para a data de hoje, use `currentDate()` de `lib/today.ts`.
 - O profissional é só leitura. Toda query filtra por `user_id`, e o RLS garante o resto.
 - Sem force-push. PR só quando pedido.

@@ -26,6 +26,63 @@ html[data-theme='dark'] {
   --ui-accent-text: #b9dca4;
   --ui-focus: #b9dca4;
 }
+
+/* Roles that complete the palette above: page, dividers, controls, selection, tints,
+   categories, shadows and charts. Every color in the stylesheets comes from a token. */
+:root {
+  --ui-page: #f8f7f3;
+  --ui-divider: #e5ebe2;
+  --ui-control: #fafcf9;
+  --ui-control-border: #e6ebe2;
+  --ui-selected: #e4f0df;
+  --ui-selected-border: #789e73;
+  --ui-tint: #edf5e9;
+  --ui-tint-border: #d7e7d2;
+  --ui-neutral-tint: #eaefe7;
+  --ui-today: #edf5e7;
+  --ui-brand: #789e73;
+  --ui-on-solid: #fff;
+  --ui-accent-ink: #25462c;
+  --ui-accent-ink-soft: #d7ebcc;
+  --ui-training: #466b37;
+  --ui-food: #a35730;
+  --ui-food-bg: #fff0e2;
+  --ui-warning: #8b440d;
+  --ui-danger-solid: #ad352c;
+  --ui-overlay: #1d3027a8;
+  /* The full-screen goal editor dims the page more, in both themes. */
+  --ui-overlay-strong: #050c09db;
+  --ui-shadow-soft: #384b3514;
+  --ui-shadow-strong: #172b243b;
+  --chart-track: #dfe8da;
+  --chart-valid: #527c40;
+  --chart-off: #bd7143;
+  --chart-pending: #d4ded0;
+  --chart-unknown: #7d8b9c;
+}
+html[data-theme='dark'] {
+  --ui-page: #151d19;
+  --ui-divider: #3d5141;
+  --ui-control: #293a2e;
+  --ui-control-border: #4a604d;
+  --ui-selected: #36503a;
+  --ui-selected-border: #8bb57e;
+  --ui-tint: #314634;
+  --ui-tint-border: #506c50;
+  --ui-neutral-tint: #2f4236;
+  --ui-today: #29422f;
+  --ui-training: #a8c994;
+  --ui-food: #f3b48b;
+  --ui-food-bg: #513b2b;
+  --ui-warning: #f3c18f;
+  --ui-overlay: #050a07b8;
+  --ui-shadow-soft: #00000033;
+  --ui-shadow-strong: #0000008c;
+  --chart-track: #45624d;
+  --chart-valid: #74a35d;
+  --chart-off: #efa978;
+  --chart-pending: #4a6050;
+}
 button,
 input,
 select,
@@ -97,9 +154,9 @@ html[data-theme='dark'] .primary-button:not(.danger-button):not(:disabled):hover
 }
 .primary-button.danger-button,
 html[data-theme='dark'] .primary-button.danger-button {
-  background: #ad352c;
-  color: #fff;
-  border-color: #ad352c;
+  background: var(--ui-danger-solid);
+  color: var(--ui-on-solid);
+  border-color: var(--ui-danger-solid);
 }
 .small-button,
 html[data-theme='dark'] .small-button,
@@ -356,7 +413,7 @@ html[data-theme='dark'] .task.done .task-title small {
   font-weight: 600;
 }
 .day-card.is-today {
-  border: 2px solid #779f69;
+  border: 2px solid var(--ui-selected-border);
 }
 .goal-item.inactive {
   opacity: 1;
@@ -373,13 +430,13 @@ html[data-theme='dark'] .period-progress-value {
   background: var(--ui-accent-text);
 }
 .period-progress-bar {
-  background: #dfe8da;
+  background: var(--chart-track);
 }
 html[data-theme='dark'] .period-progress-bar > span {
-  background: #b9dca4;
+  background: var(--ui-accent-text);
 }
 html[data-theme='dark'] .period-progress-bar {
-  background: #45624d;
+  background: var(--chart-track);
 }
 .period-progress-date,
 html[data-theme='dark'] .period-progress-date {
@@ -408,7 +465,7 @@ html[data-theme='dark'] .period-progress-date {
     background: var(--ui-surface);
     border: 0;
     border-top: 1px solid var(--ui-border);
-    box-shadow: 0 -4px 20px #0002;
+    box-shadow: 0 -4px 20px var(--ui-shadow-soft);
   }
   .mobile-nav button {
     display: flex;
@@ -665,13 +722,13 @@ input[type='file']::file-selector-button {
   color: var(--ui-muted);
 }
 .task-category-icon.alimentacao {
-  color: #a35730;
+  color: var(--ui-food);
 }
 html[data-theme='dark'] .task-category-icon.alimentacao {
-  color: #f3b48b;
+  color: var(--ui-food);
 }
 .task-category-icon.treino {
-  color: #466b37;
+  color: var(--ui-training);
 }
 html[data-theme='dark'] .task-category-icon.treino {
   color: var(--ui-accent);
@@ -747,13 +804,13 @@ html[data-theme='dark'] .calendar-day.selected {
   background: conic-gradient(var(--status-fill) var(--day-progress), var(--status-empty) 0);
 }
 .calendar-day.selected .calendar-status {
-  --status-fill: #25462c;
-  --status-empty: #d7ebcc;
-  border-color: #25462c;
+  --status-fill: var(--ui-accent-ink);
+  --status-empty: var(--ui-accent-ink-soft);
+  border-color: var(--ui-accent-ink);
 }
 .calendar-day.selected .calendar-status.complete {
-  background: #25462c;
-  color: #fff;
+  background: var(--ui-accent-ink);
+  color: var(--ui-on-solid);
 }
 .calendar-no-goals {
   height: 18px;
@@ -991,17 +1048,17 @@ html[data-theme='dark'] .calendar-day.selected {
 .days-grid .day-card.is-today {
   padding: 13px;
   border-color: var(--ui-focus);
-  background: #edf5e7;
+  background: var(--ui-today);
   box-shadow:
     inset 0 4px 0 var(--ui-focus),
-    0 5px 18px #29442c12;
+    0 5px 18px var(--ui-shadow-soft);
 }
 html[data-theme='dark'] .days-grid .day-card.is-today {
-  background: #29422f;
+  background: var(--ui-today);
   border-color: var(--ui-accent);
   box-shadow:
     inset 0 4px 0 var(--ui-accent),
-    0 5px 18px #0002;
+    0 5px 18px var(--ui-shadow-soft);
 }
 .days-grid .today-pill {
   background: var(--ui-accent);
@@ -1573,7 +1630,7 @@ html[data-theme='dark'] {
   border: 1px solid var(--ui-border);
   border-radius: 12px;
   background: var(--ui-surface);
-  box-shadow: 0 12px 28px rgb(0 0 0 / 22%);
+  box-shadow: 0 12px 28px var(--ui-shadow-strong);
 }
 .goal-actions .goal-menu-list button {
   justify-content: flex-start;
@@ -2096,7 +2153,7 @@ html[data-theme='dark'] {
   border: 1px solid var(--ui-border);
   border-radius: 8px;
   background: var(--ui-surface);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 18%);
+  box-shadow: 0 6px 16px var(--ui-shadow-strong);
   color: var(--ui-text);
   font-size: 0.78rem;
   white-space: nowrap;
@@ -2594,4 +2651,32 @@ html[data-theme='dark'] .overview-period select {
   display: grid;
   place-items: center;
   color: var(--ui-muted);
+}
+
+/* Phone week: one-line free-meal summary, and the Semana/Mês cards below the day card. */
+.free-meal-summary.compact {
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+}
+.free-meal-summary.compact svg {
+  margin-top: 0;
+}
+.free-meal-summary.compact.over-limit {
+  border-color: var(--ui-danger-border);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger);
+}
+.progress-overview-compact {
+  margin: 4px 0 24px;
+}
+/* Small phones: the seven days fit without scrolling the strip sideways. */
+@media (max-width: 380px) {
+  .week-strip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .week-strip button {
+    min-width: 0;
+  }
 }

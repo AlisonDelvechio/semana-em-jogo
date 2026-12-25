@@ -28,11 +28,11 @@ defineEmits<{ dismiss: [] }>()
   gap: 12px;
   width: min(480px, calc(100% - 32px));
   padding: 12px 14px;
-  border: 1px solid #bbd5b5;
+  border: 1px solid var(--ui-border);
   border-radius: 14px;
-  background: #edf6e9;
-  color: #284e2e;
-  box-shadow: 0 8px 30px #172b2426;
+  background: var(--ui-tint);
+  color: var(--ui-text);
+  box-shadow: 0 8px 30px var(--ui-shadow-strong);
   font-size: 0.88rem;
 }
 .app-notice > svg {
@@ -54,18 +54,8 @@ button {
   border-radius: 8px;
 }
 .is-error {
-  background: #fff0ec;
-  border-color: #e7b3a9;
-  color: #8a3026;
-}
-:global(html[data-theme='dark'] .app-notice) {
-  background: #253f2c;
-  border-color: #628065;
-  color: #e0f1db;
-}
-:global(html[data-theme='dark'] .is-error) {
-  background: #4c2925;
-  border-color: #b37a71;
-  color: #ffe1db;
+  background: var(--ui-danger-bg);
+  border-color: var(--ui-danger-border);
+  color: var(--ui-danger);
 }
 </style>

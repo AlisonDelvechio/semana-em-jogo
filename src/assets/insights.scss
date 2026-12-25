@@ -78,7 +78,7 @@
 .insights-period button[aria-pressed='true'] {
   background: var(--ui-accent);
   color: var(--ui-on-accent);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  box-shadow: 0 1px 2px var(--ui-shadow-soft);
 }
 .insight-title {
   display: flex;
@@ -166,25 +166,25 @@
   border-radius: 50%;
 }
 .pattern-valid {
-  background: #527c40;
+  background: var(--chart-valid);
 }
 html[data-theme='dark'] .pattern-valid {
   background: var(--ui-accent);
 }
 .pattern-off {
-  background: #bd7143;
+  background: var(--chart-off);
 }
 html[data-theme='dark'] .pattern-off {
-  background: #efa978;
+  background: var(--chart-off);
 }
 .pattern-pending {
-  background: #d4ded0;
+  background: var(--chart-pending);
 }
 html[data-theme='dark'] .pattern-pending {
-  background: #4a6050;
+  background: var(--chart-pending);
 }
 .pattern-unknown {
-  background: #7d8b9c;
+  background: var(--chart-unknown);
 }
 .patterns-layout {
   display: grid;
