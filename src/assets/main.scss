@@ -1284,7 +1284,8 @@ footer {
     max-height: calc(100dvh - 14px);
     overflow: auto;
     border-radius: 20px 20px 0 0;
-    padding: 0 16px max(16px, env(safe-area-inset-bottom));
+    /* No bottom padding: the sticky actions bar would stop above it and let content show below. */
+    padding: 0 16px;
     overscroll-behavior: contain;
   }
   .dialog-header {
@@ -1308,7 +1309,7 @@ footer {
     z-index: 2;
     background: white;
     border-top: 1px solid #e8eee7;
-    padding: 10px 0 max(6px, env(safe-area-inset-bottom));
+    padding: 10px 0 max(16px, env(safe-area-inset-bottom));
   }
   .dialog-actions button {
     min-height: 44px;

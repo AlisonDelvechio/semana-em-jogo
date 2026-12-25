@@ -244,10 +244,12 @@ export async function updateGoal(id: string, input: GoalInput): Promise<void> {
   })
   if (!isMissingFunction(rpcError)) return errorIfPresent(rpcError)
 
+  const userId = await currentUserId('Sua sessão expirou. Entre novamente.')
   const { data: previous, error: readError } = await supabase
     .from('goal_templates')
     .select('*')
     .eq('id', id)
+    .eq('user_id', userId)
     .single()
   errorIfPresent(readError)
   const { error: historyError } = await supabase
@@ -257,7 +259,11 @@ export async function updateGoal(id: string, input: GoalInput): Promise<void> {
       ignoreDuplicates: true,
     })
   errorIfPresent(historyError)
-  const { error } = await supabase.from('goal_templates').update(input).eq('id', id)
+  const { error } = await supabase
+    .from('goal_templates')
+    .update(input)
+    .eq('id', id)
+    .eq('user_id', userId)
   errorIfPresent(error)
 }
 
@@ -271,7 +277,12 @@ export async function deleteGoal(id: string): Promise<void> {
     saveLocal(data)
     return
   }
-  const { error } = await supabase.from('goal_templates').delete().eq('id', id)
+  const userId = await currentUserId('Sua sessão expirou. Entre novamente.')
+  const { error } = await supabase
+    .from('goal_templates')
+    .delete()
+    .eq('id', id)
+    .eq('user_id', userId)
   errorIfPresent(error)
 }
 
@@ -388,8 +399,8 @@ export async function setCompleted(
     saveLocal(data)
     return
   }
+  const userId = await currentUserId('Sua sessão expirou. Entre novamente.')
   if (completed) {
-    const userId = await currentUserId('Sua sessão expirou. Entre novamente.')
     const { error } = await supabase
       .from('goal_completions')
       .upsert(
@@ -401,6 +412,7 @@ export async function setCompleted(
     const { error } = await supabase
       .from('goal_completions')
       .delete()
+      .eq('user_id', userId)
       .eq('goal_id', goalId)
       .eq('local_date', date)
     errorIfPresent(error)

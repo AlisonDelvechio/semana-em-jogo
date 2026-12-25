@@ -591,3 +591,22 @@ it('marks a simple goal straight from the week card and opens the record for det
     wrapper.unmount()
   }
 })
+
+it('shows Metas, relatórios e backups only on the Metas tab', async () => {
+  const wrapper = mount(TrackerApp, { attachTo: document.body })
+  try {
+    await flushPromises()
+    const tabs = wrapper.findAll('.mobile-nav button')
+    const visible = () => ({
+      goals: wrapper.find('.goal-list').exists(),
+      reports: wrapper.find('.report-tools').exists(),
+    })
+    expect(visible()).toEqual({ goals: false, reports: false })
+    await tabs[1]!.trigger('click')
+    expect(visible()).toEqual({ goals: false, reports: false })
+    await tabs[2]!.trigger('click')
+    expect(visible()).toEqual({ goals: true, reports: true })
+  } finally {
+    wrapper.unmount()
+  }
+})

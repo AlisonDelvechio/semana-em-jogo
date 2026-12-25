@@ -1637,6 +1637,10 @@ html[data-theme='dark'] {
   .week-layout .page-heading {
     position: relative;
   }
+  /* Room for the button, so it never covers the end of the title. */
+  .week-layout .page-heading > div {
+    padding-right: 56px;
+  }
   .week-layout .page-heading .heading-action {
     position: absolute;
     top: 0;
