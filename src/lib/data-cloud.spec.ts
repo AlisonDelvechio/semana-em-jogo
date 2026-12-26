@@ -39,6 +39,16 @@ vi.mock('@supabase/supabase-js', () => ({
       },
       insert: (rows: unknown) => mocks.insert(table, rows),
       upsert: (rows: unknown, options: unknown) => mocks.upsert(table, rows, options),
+      delete: () => {
+        // Awaitable like the real query builder, recording each filter.
+        const builder = Object.assign(Promise.resolve({ error: null as ApiError }), {
+          eq: (column: string, value: unknown) => {
+            mocks.filters.push(`delete ${table}.${column}=${String(value)}`)
+            return builder
+          },
+        })
+        return builder
+      },
     }),
   }),
 }))
@@ -296,5 +306,20 @@ describe('restoring a backup from another account', () => {
     expect(scopedGoalId('user-b', originalId)).toMatch(uuid)
     expect(scopedGoalId('user-b', originalId)).toBe(scopedGoalId('user-b', originalId))
     expect(scopedGoalId('user-c', originalId)).not.toBe(scopedGoalId('user-b', originalId))
+  })
+})
+
+describe('exclusões na nuvem', () => {
+  it('always filter by the signed-in user, beyond RLS', async () => {
+    const { deleteGoal, setCompleted } = await cloudData()
+    await deleteGoal('goal-1')
+    await setCompleted('goal-1', '2026-12-24', false)
+    expect(mocks.filters).toEqual([
+      'delete goal_templates.id=goal-1',
+      'delete goal_templates.user_id=user-b',
+      'delete goal_completions.user_id=user-b',
+      'delete goal_completions.goal_id=goal-1',
+      'delete goal_completions.local_date=2026-12-24',
+    ])
   })
 })

@@ -674,16 +674,8 @@ onUnmounted(() => {
           @changed="refreshCare"
           @overlay-change="detailOverlay = $event"
         />
-        <button
-          v-if="tab === 'patients' && professionalOnly"
-          type="button"
-          class="text-button own-goals-link"
-          @click="useOwnGoals"
-        >
-          Quero registrar minhas próprias metas
-        </button>
         <GoalsView
-          v-else
+          v-else-if="tab === 'goals'"
           :care="care"
           :confirm="askConfirmation"
           :goals="goals"
@@ -698,6 +690,14 @@ onUnmounted(() => {
           @remove="removeGoal"
           @care-changed="refreshCare"
         />
+        <button
+          v-if="tab === 'patients' && professionalOnly"
+          type="button"
+          class="text-button own-goals-link"
+          @click="useOwnGoals"
+        >
+          Quero registrar minhas próprias metas
+        </button>
         <AppNotice
           v-if="message && !selectedDay && !goalEditorOpen"
           :message="message"

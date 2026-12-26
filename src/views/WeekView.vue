@@ -100,6 +100,21 @@ const monthCaption = computed(() => {
     today = todayKey().slice(0, 7)
   return key === today ? 'Até hoje' : key < today ? 'Mês encerrado' : 'Mês futuro'
 })
+// The Semana and Mês cards. On a phone they move below the day card (see template).
+const periodCards = computed(() => [
+  {
+    title: 'Semana',
+    period: label.value,
+    percent: pace.value.percent,
+    caption: future.value ? 'Semana futura' : current.value ? 'Até hoje' : 'Semana encerrada',
+  },
+  {
+    title: 'Mês',
+    period: overviewMonthLabel.value,
+    percent: monthlyProgress.value.percent,
+    caption: monthCaption.value,
+  },
+])
 const label = computed(
   () =>
     `${days.value[0]!.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })} – ${days.value[6]!.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })}`,
@@ -129,6 +144,31 @@ const compactMonthLabel = computed(() => {
   )
 })
 
+// Phone: a horizontal swipe on the day card moves to the next or previous day,
+// crossing into the neighbouring week at either end.
+let touchStart: { x: number; y: number } | null = null
+const SWIPE_MIN_PX = 60
+function onTouchStart(event: TouchEvent) {
+  const touch = event.touches[0]
+  touchStart = touch && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+}
+function onTouchEnd(event: TouchEvent) {
+  const touch = event.changedTouches[0]
+  if (!touchStart || !touch) return
+  const dx = touch.clientX - touchStart.x,
+    dy = touch.clientY - touchStart.y
+  touchStart = null
+  // Mostly horizontal and long enough, so vertical scrolling never changes the day.
+  if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return
+  moveSelectedDay(dx < 0 ? 1 : -1)
+}
+function moveSelectedDay(step: 1 | -1) {
+  const next = addDays(new Date(`${selectedWeekDay.value}T12:00:00`), step)
+  const nextMonday = mondayOf(next)
+  // Changing the week resets the selected day (see the app shell), so set the day after it.
+  if (localKey(nextMonday) !== localKey(monday.value)) monday.value = nextMonday
+  selectedWeekDay.value = localKey(next)
+}
 const planned = (date: Date) => plannedGoals(props.goals, props.history, date)
 const weeklyFoodAllowances = computed(() => {
   const versions = new Map<string, Goal>()
@@ -234,7 +274,9 @@ const taskSummary = (goal: Goal, date: Date) => {
       <Plus :size="17" aria-hidden="true" /><span class="heading-action-label">Nova meta</span>
     </button>
   </div>
-  <section class="progress-overview" aria-label="Progresso da semana e do mês">
+  <!-- Desktop: summary first. Phone: the day card comes first and the summary follows it,
+       in the markup itself so reading and keyboard order match what is shown. -->
+  <section v-if="!mobileWeek" class="progress-overview" aria-label="Progresso da semana e do mês">
     <TodayCard
       :goals="goals"
       :completions="completions"
@@ -243,18 +285,7 @@ const taskSummary = (goal: Goal, date: Date) => {
       :readonly="readonly"
       @open-day="emit('openDay', $event)"
     />
-    <ProgressCard
-      title="Semana"
-      :period="label"
-      :percent="pace.percent"
-      :caption="future ? 'Semana futura' : current ? 'Até hoje' : 'Semana encerrada'"
-    />
-    <ProgressCard
-      title="Mês"
-      :period="overviewMonthLabel"
-      :percent="monthlyProgress.percent"
-      :caption="monthCaption"
-    />
+    <ProgressCard v-for="card in periodCards" :key="card.title" v-bind="card" />
   </section>
   <section class="week-section">
     <div class="section-heading">
@@ -287,10 +318,15 @@ const taskSummary = (goal: Goal, date: Date) => {
       <div
         v-for="allowance in weeklyFoodAllowances"
         :key="allowance.goal.id"
-        class="free-meal-summary"
+        :class="['free-meal-summary', { compact: mobileWeek, 'over-limit': allowance.excess }]"
       >
         <Utensils :size="17" aria-hidden="true" />
-        <span
+        <span v-if="mobileWeek"
+          ><strong>{{ allowance.goal.title }}</strong> · livres {{ allowance.used }} de
+          {{ allowance.limit
+          }}{{ allowance.excess ? ` · ${allowance.excess} além do limite` : '' }}</span
+        >
+        <span v-else
           ><strong>{{ allowance.goal.title }}</strong> · Refeições livres usadas:
           {{ allowance.used }} de {{ allowance.limit }} permitidas
           <small>{{
@@ -328,7 +364,12 @@ const taskSummary = (goal: Goal, date: Date) => {
         <button class="primary-button" @click="emit('showGoals')">Ver minhas metas</button>
       </template>
     </div>
-    <div v-else class="days-grid">
+    <div
+      v-else
+      class="days-grid"
+      @touchstart.passive="mobileWeek && onTouchStart($event)"
+      @touchend.passive="mobileWeek && onTouchEnd($event)"
+    >
       <article
         v-for="date in visibleDays"
         :key="localKey(date)"
@@ -401,6 +442,13 @@ const taskSummary = (goal: Goal, date: Date) => {
         </button>
       </article>
     </div>
+  </section>
+  <section
+    v-if="mobileWeek"
+    class="progress-overview progress-overview-compact"
+    aria-label="Progresso da semana e do mês"
+  >
+    <ProgressCard v-for="card in periodCards" :key="card.title" v-bind="card" />
   </section>
   <InsightsPanel
     :goals="goals"

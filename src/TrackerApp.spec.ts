@@ -327,6 +327,49 @@ it('keeps completed state accessible without a visual label and preserves freque
   }
 })
 
+it('changes the day with a horizontal swipe on mobile, crossing into the next week', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-10-18T12:00:00'))
+  await createGoal({
+    title: 'Treinar',
+    category: 'treino',
+    scheduled_weekdays: [0, 1, 2, 3, 4, 5, 6],
+    goal_mode: 'fixed',
+    weekly_target: 3,
+    points: 10,
+    active: true,
+    meal_options: [],
+    meal_options_by_weekday: {},
+    checklist_options: [],
+    checklist_options_by_weekday: {},
+    start_date: '2026-10-01',
+    duration_days: null,
+  })
+  const wrapper = mount(TrackerApp)
+  const swipe = async (fromX: number, toX: number, toY = 300) => {
+    const grid = wrapper.get('.days-grid')
+    await grid.trigger('touchstart', { touches: [{ clientX: fromX, clientY: 300 }] })
+    await grid.trigger('touchend', { changedTouches: [{ clientX: toX, clientY: toY }] })
+  }
+  const selected = () => wrapper.get('.day-open').attributes('aria-label')
+  try {
+    await flushPromises()
+    expect(selected()).toContain('18/10/2026')
+    // Mostly vertical: scrolling, not a swipe.
+    await swipe(200, 120, 500)
+    expect(selected()).toContain('18/10/2026')
+    // Sunday → next Monday, in the next week.
+    await swipe(300, 100)
+    expect(selected()).toContain('19/10/2026')
+    expect(wrapper.find('.week-section > .today-link').exists()).toBe(true)
+    // And back to Sunday of the previous week.
+    await swipe(100, 300)
+    expect(selected()).toContain('18/10/2026')
+  } finally {
+    wrapper.unmount()
+  }
+})
+
 it('shows one selected day on mobile, navigates weeks and omits the footer', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-10-16T12:00:00'))
@@ -420,9 +463,16 @@ it('uses only one modal when moving from the calendar summary to editing a day',
   const wrapper = mount(TrackerApp, { attachTo: document.body })
   try {
     await flushPromises()
+    // Phone: the day card comes first; Semana and Mês follow it, without the Hoje card.
     expect(
       wrapper.findAll('.progress-overview > article').map((card) => card.get('h2').text()),
-    ).toEqual(['Hoje', 'Semana', 'Mês'])
+    ).toEqual(['Semana', 'Mês'])
+    expect(
+      wrapper
+        .get('.days-grid')
+        .element.compareDocumentPosition(wrapper.get('.progress-overview').element) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     await wrapper.findAll('.mobile-nav button')[1]!.trigger('click')
     expect(document.querySelectorAll('[role="dialog"]')).toHaveLength(0)
     await wrapper.get('.calendar-day.is-today').trigger('click')
@@ -587,6 +637,25 @@ it('marks a simple goal straight from the week card and opens the record for det
       true,
       false,
     ])
+  } finally {
+    wrapper.unmount()
+  }
+})
+
+it('shows Metas, relatórios e backups only on the Metas tab', async () => {
+  const wrapper = mount(TrackerApp, { attachTo: document.body })
+  try {
+    await flushPromises()
+    const tabs = wrapper.findAll('.mobile-nav button')
+    const visible = () => ({
+      goals: wrapper.find('.goal-list').exists(),
+      reports: wrapper.find('.report-tools').exists(),
+    })
+    expect(visible()).toEqual({ goals: false, reports: false })
+    await tabs[1]!.trigger('click')
+    expect(visible()).toEqual({ goals: false, reports: false })
+    await tabs[2]!.trigger('click')
+    expect(visible()).toEqual({ goals: true, reports: true })
   } finally {
     wrapper.unmount()
   }

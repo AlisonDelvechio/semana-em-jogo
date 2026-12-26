@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 :root {
-  color: #26342e;
-  background: #f8f7f3;
+  color: var(--ui-text);
+  background: var(--ui-page);
   font-synthesis: none;
 }
 * {
@@ -64,12 +64,12 @@ p {
 }
 .topbar {
   height: 74px;
-  background: #fff;
+  background: var(--ui-surface);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 max(4%, calc((100vw - 1480px) / 2));
-  border-bottom: 1px solid #e8ece5;
+  border-bottom: 1px solid var(--ui-divider);
 }
 .brand {
   font-size: 1.45rem;
@@ -86,8 +86,8 @@ p {
 .brand-mark {
   display: grid;
   place-items: center;
-  background: #7fa273;
-  color: white;
+  background: var(--ui-brand);
+  color: var(--ui-on-solid);
   width: 34px;
   height: 34px;
   border-radius: 11px;
@@ -106,13 +106,13 @@ p {
   display: grid;
   place-items: center;
   flex: none;
-  border: 1px solid #e6ebe2;
+  border: 1px solid var(--ui-control-border);
   border-radius: 10px;
-  background: #fafcf9;
-  color: #547a52;
+  background: var(--ui-control);
+  color: var(--ui-accent-text);
 }
 .theme-button:hover {
-  background: #eaf2e7;
+  background: var(--ui-secondary);
 }
 .text-button,
 .auth-switch,
@@ -131,7 +131,7 @@ p {
   min-height: calc(100vh - 74px);
 }
 .sidebar {
-  border-right: 1px solid #e9ede7;
+  border-right: 1px solid var(--ui-divider);
   padding: 42px 20px;
   display: flex;
   flex-direction: column;
@@ -154,8 +154,8 @@ p {
   font-weight: 700;
 }
 .nav-button.selected {
-  background: #e7f0e2;
-  color: #4b754c;
+  background: var(--ui-selected);
+  color: var(--ui-accent-text);
 }
 .content {
   padding: 48px clamp(24px, 5vw, 78px) 22px;
@@ -167,9 +167,9 @@ p {
   gap: 9px;
   max-width: 245px;
   padding: 6px 7px;
-  border: 1px solid #e6ebe2;
+  border: 1px solid var(--ui-control-border);
   border-radius: 11px;
-  background: #fafcf9;
+  background: var(--ui-control);
 }
 .profile-avatar {
   display: grid;
@@ -177,8 +177,8 @@ p {
   width: 31px;
   height: 31px;
   border-radius: 8px;
-  color: #fff;
-  background: #789e73;
+  color: var(--ui-on-solid);
+  background: var(--ui-brand);
   font-weight: 800;
   flex: none;
 }
@@ -213,7 +213,7 @@ p {
 }
 .profile-exit:hover,
 .dialog-close:hover {
-  background: #f0f4ef;
+  background: var(--ui-secondary);
 }
 .month-heading {
   display: flex;
@@ -258,9 +258,9 @@ p {
   margin-bottom: 25px;
 }
 .calendar-panel {
-  border: 1px solid #e5ebe2;
+  border: 1px solid var(--ui-divider);
   padding: 22px;
-  box-shadow: 0 8px 30px #384b350a;
+  box-shadow: 0 8px 30px var(--ui-shadow-soft);
 }
 .calendar-header {
   display: flex;
@@ -283,10 +283,10 @@ p {
   font-size: 0.78rem;
 }
 .calendar-nav > button:not(.today-link) {
-  border: 1px solid #e4e9e1;
-  background: #fff;
+  border: 1px solid var(--ui-divider);
+  background: var(--ui-surface);
   border-radius: 9px;
-  color: #5f7760;
+  color: var(--ui-muted);
 }
 .calendar-grid {
   display: grid;
@@ -310,15 +310,15 @@ p {
     background 0.15s;
 }
 .calendar-day:hover {
-  border-color: #7fa273;
+  border-color: var(--ui-brand);
 }
 .calendar-day.outside-month {
   opacity: 0.43;
 }
 .calendar-day.is-today {
-  border: 2px solid #789e73;
+  border: 2px solid var(--ui-brand);
   padding: 9px;
-  background: #f0f7ed;
+  background: var(--ui-selected);
 }
 .calendar-date {
   font:
@@ -336,16 +336,16 @@ p {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #596b5d;
+  color: var(--ui-muted);
   font-size: 0.88rem;
   font-weight: 700;
   white-space: nowrap;
 }
 .week-nav button {
-  border: 1px solid #e4e9e1;
-  background: white;
+  border: 1px solid var(--ui-divider);
+  background: var(--ui-surface);
   border-radius: 9px;
-  color: #5f7760;
+  color: var(--ui-muted);
   font-size: 1.4rem;
 }
 .today-link {
@@ -358,20 +358,20 @@ p {
 }
 .day-card {
   min-height: 183px;
-  border: 1px solid #e5ebe2;
+  border: 1px solid var(--ui-divider);
   padding: 17px;
   display: flex;
   flex-direction: column;
 }
 .day-card.is-today {
   padding: 16px;
-  box-shadow: 0 8px 25px #7c9a761c;
+  box-shadow: 0 8px 25px var(--ui-shadow-soft);
 }
 .day-heading {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  border-bottom: 1px solid #edf0eb;
+  border-bottom: 1px solid var(--ui-divider);
   padding-bottom: 13px;
   margin-bottom: 13px;
 }
@@ -401,12 +401,12 @@ p {
   align-self: flex-start;
 }
 .day-edit-action:hover {
-  color: #375f38;
+  color: var(--ui-accent-text);
   text-decoration: underline;
 }
 .today-pill {
-  background: #e4f0df;
-  color: #54804f;
+  background: var(--ui-selected);
+  color: var(--ui-accent-text);
   border-radius: 7px;
   padding: 5px 7px;
   font-size: 0.6rem;
@@ -448,23 +448,23 @@ p {
   display: grid;
   place-items: center;
   padding: 18px;
-  background: #1d3027a8;
+  background: var(--ui-overlay);
 }
 .day-dialog {
   width: min(100%, 620px);
   max-height: min(88vh, 850px);
   overflow: auto;
-  background: #fff;
+  background: var(--ui-surface);
   border-radius: 20px;
   padding: 26px;
-  box-shadow: 0 22px 65px #172b243b;
+  box-shadow: 0 22px 65px var(--ui-shadow-strong);
 }
 .dialog-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  border-bottom: 1px solid #e8eee7;
+  border-bottom: 1px solid var(--ui-divider);
   padding-bottom: 12px;
 }
 .dialog-summary {
@@ -473,7 +473,7 @@ p {
   align-items: center;
   gap: 8px;
   padding: 12px 0;
-  border-bottom: 1px solid #e8eee7;
+  border-bottom: 1px solid var(--ui-divider);
   color: var(--ui-muted);
   font-size: 0.78rem;
   font-weight: 700;
@@ -497,7 +497,7 @@ p {
 }
 .day-goal {
   padding: 20px 0;
-  border-bottom: 1px solid #edf1eb;
+  border-bottom: 1px solid var(--ui-divider);
 }
 .day-goal-title {
   display: flex;
@@ -534,7 +534,7 @@ p {
 }
 .meal-remove:hover,
 .meal-option-chip button:hover {
-  background: #f1f4ef;
+  background: var(--ui-secondary);
 }
 .meal-add {
   display: flex;
@@ -545,9 +545,9 @@ p {
 .meal-add input {
   min-width: 0;
   flex: 1;
-  border: 1px solid #dfe6dc;
-  background: #fafbf9;
-  color: #25352b;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-input);
+  color: var(--ui-text);
   border-radius: 9px;
   padding: 10px;
 }
@@ -569,11 +569,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #edf5e9;
-  border: 1px solid #d7e7d2;
+  background: var(--ui-tint);
+  border: 1px solid var(--ui-tint-border);
   border-radius: 8px;
   padding: 3px 4px 3px 10px;
-  color: #4f7350;
+  color: var(--ui-accent-text);
   font-size: 0.77rem;
   font-weight: 700;
 }
@@ -582,8 +582,8 @@ p {
   margin-bottom: 12px;
 }
 .weekday-meals-card {
-  border: 1px solid #e2ebe0;
-  background: #fafcf9;
+  border: 1px solid var(--ui-divider);
+  background: var(--ui-control);
   border-radius: 11px;
   padding: 10px 12px;
   margin: 9px 0;
@@ -627,8 +627,8 @@ p {
 .weekday-editor-list li {
   display: flex;
   align-items: center;
-  border: 1px solid #e5ece2;
-  background: #fafcf9;
+  border: 1px solid var(--ui-divider);
+  background: var(--ui-control);
   border-radius: 10px;
   padding: 8px 10px;
 }
@@ -638,7 +638,7 @@ p {
   font-weight: 700;
 }
 .weekday-dialog .dialog-actions {
-  border-top: 1px solid #e8eee7;
+  border-top: 1px solid var(--ui-divider);
   margin-top: 20px;
 }
 .meal-check {
@@ -646,18 +646,18 @@ p {
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  color: #415b45;
+  color: var(--ui-text);
   font-weight: 700;
 }
 .meal-check input {
-  accent-color: #789e73;
+  accent-color: var(--ui-brand);
   width: 17px;
   height: 17px;
 }
 .meal-description,
 .day-note textarea {
   width: 100%;
-  border: 1px solid #dfe6dc;
+  border: 1px solid var(--ui-border);
   padding: 10px;
 }
 .meal-description {
@@ -673,7 +673,7 @@ p {
 .day-note {
   display: block;
   font-size: 0.78rem;
-  color: #657666;
+  color: var(--ui-muted);
   font-weight: 700;
   margin-top: 16px;
 }
@@ -696,14 +696,14 @@ p {
 }
 .empty-state {
   text-align: center;
-  background: white;
-  border: 1px dashed #c9d7c6;
+  background: var(--ui-surface);
+  border: 1px dashed var(--ui-divider);
   border-radius: 18px;
   padding: 44px 20px;
 }
 .empty-state > span {
   font-size: 2rem;
-  color: #93ad89;
+  color: var(--ui-brand);
 }
 .empty-state h3 {
   margin: 10px 0 6px;
@@ -719,14 +719,14 @@ p {
   filter: brightness(0.95);
 }
 .panel {
-  border: 1px solid #e6eae3;
+  border: 1px solid var(--ui-divider);
   padding: 28px;
-  box-shadow: 0 8px 30px #384b350a;
+  box-shadow: 0 8px 30px var(--ui-shadow-soft);
 }
 .goal-form label,
 .auth-card label {
   display: block;
-  color: #4e5e51;
+  color: var(--ui-muted);
   font-size: 0.83rem;
   font-weight: 700;
   margin: 18px 0;
@@ -736,9 +736,9 @@ p {
 .auth-card input {
   display: block;
   width: 100%;
-  border: 1px solid #dfe6dc;
-  background: #fafbf9;
-  color: #25352b;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-input);
+  color: var(--ui-text);
   border-radius: 10px;
   padding: 12px 13px;
   margin-top: 8px;
@@ -766,7 +766,7 @@ p {
   display: block;
   margin: 10px 0;
   font-size: 0.8rem;
-  color: #4e5e51;
+  color: var(--ui-muted);
 }
 .report-panel input,
 .report-panel select {
@@ -774,11 +774,11 @@ p {
   width: 100%;
   margin-top: 5px;
   padding: 8px;
-  border: 1px solid #dfe6dc;
+  border: 1px solid var(--ui-border);
 }
 .report-panel p {
   font-size: 0.78rem;
-  color: #697a6c;
+  color: var(--ui-muted);
 }
 .report-panel .report-notice {
   grid-column: 1 / -1;
@@ -804,10 +804,10 @@ p {
   align-items: flex-start;
   gap: 9px;
   padding: 12px;
-  border: 1px solid #dbe7d5;
+  border: 1px solid var(--ui-tint-border);
   border-radius: 10px;
-  background: #eef5eb;
-  color: #395c3a;
+  background: var(--ui-tint);
+  color: var(--ui-accent-text);
   font-size: 0.79rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -828,7 +828,7 @@ p {
 .day-limit-correction {
   margin: 10px 0 6px;
   padding: 0 12px;
-  border: 1px solid #dbe7d5;
+  border: 1px solid var(--ui-tint-border);
   border-radius: 10px;
   font-size: 0.78rem;
   line-height: 1.5;
@@ -851,25 +851,25 @@ p {
   width: 110px;
   min-height: 44px;
   padding: 8px;
-  border: 1px solid #dbe7d5;
+  border: 1px solid var(--ui-border);
   border-radius: 8px;
-  background: #fafbf9;
-  color: #25352b;
+  background: var(--ui-input);
+  color: var(--ui-text);
 }
 html[data-theme='dark'] .day-limit-correction {
-  border-color: #506c50;
+  border-color: var(--ui-tint-border);
 }
 .free-meal-warning {
-  color: #8b440d;
+  color: var(--ui-warning);
   line-height: 1.5;
 }
 html[data-theme='dark'] .free-meal-summary {
-  background: #314634;
-  border-color: #506c50;
-  color: #d3edcc;
+  background: var(--ui-tint);
+  border-color: var(--ui-tint-border);
+  color: var(--ui-accent-text);
 }
 html[data-theme='dark'] .free-meal-warning {
-  color: #f3c18f;
+  color: var(--ui-warning);
 }
 .goal-form fieldset {
   border: 0;
@@ -878,7 +878,7 @@ html[data-theme='dark'] .free-meal-warning {
 }
 .goal-form legend {
   font-weight: 700;
-  color: #4e5e51;
+  color: var(--ui-muted);
   margin-bottom: 10px;
 }
 .day-picker {
@@ -887,18 +887,18 @@ html[data-theme='dark'] .free-meal-warning {
   flex-wrap: wrap;
 }
 .day-picker button {
-  border: 1px solid #dfe7dc;
+  border: 1px solid var(--ui-divider);
   border-radius: 9px;
-  background: #f7f9f6;
+  background: var(--ui-secondary);
   padding: 9px 10px;
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--ui-muted);
 }
 .day-picker button.active {
-  background: #e1efdd;
-  border-color: #86a780;
-  color: #477245;
+  background: var(--ui-selected);
+  border-color: var(--ui-selected-border);
+  color: var(--ui-accent-text);
 }
 .goal-form .active-switch {
   display: flex;
@@ -906,7 +906,7 @@ html[data-theme='dark'] .free-meal-warning {
   gap: 8px;
 }
 .active-switch input {
-  accent-color: #6e9869;
+  accent-color: var(--ui-brand);
 }
 .form-actions {
   display: flex;
@@ -915,7 +915,7 @@ html[data-theme='dark'] .free-meal-warning {
 }
 .goal-list h2 span {
   font: 700 0.8rem 'Inter';
-  background: #edf3e9;
+  background: var(--ui-tint);
   color: var(--ui-accent-text);
   border-radius: 20px;
   padding: 4px 9px;
@@ -930,7 +930,7 @@ html[data-theme='dark'] .free-meal-warning {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-top: 1px solid #eef1ec;
+  border-top: 1px solid var(--ui-divider);
   padding: 16px 0;
 }
 .goal-icon {
@@ -939,17 +939,17 @@ html[data-theme='dark'] .free-meal-warning {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: #edf3e8;
-  color: #70936b;
+  background: var(--ui-tint);
+  color: var(--ui-accent-text);
   font-size: 1.3rem;
   flex: none;
 }
 .goal-icon.alimentacao {
-  background: #fff0e2;
-  color: #a5683c;
+  background: var(--ui-food-bg);
+  color: var(--ui-food);
 }
 .goal-icon.outro {
-  background: #eaefe7;
+  background: var(--ui-neutral-tint);
   color: var(--ui-muted);
 }
 .goal-details {
@@ -969,12 +969,12 @@ html[data-theme='dark'] .free-meal-warning {
 }
 .goal-actions button {
   border: 0;
-  background: #f5f7f3;
+  background: var(--ui-secondary);
   border-radius: 7px;
   color: var(--ui-muted);
 }
 footer {
-  border-top: 1px solid #e9ede7;
+  border-top: 1px solid var(--ui-divider);
   padding: 23px 0;
   margin-top: 40px;
   color: var(--ui-muted);
@@ -982,7 +982,7 @@ footer {
 }
 .loading {
   padding: 40px;
-  color: #647c61;
+  color: var(--ui-muted);
 }
 .auth-layout {
   max-width: 1200px;
@@ -1005,21 +1005,21 @@ footer {
 .decoration {
   width: 230px;
   height: 230px;
-  background: #e6eee0;
+  background: var(--ui-tint);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #84a378;
+  color: var(--ui-brand);
   font-size: 8rem;
   margin-top: 30px;
-  box-shadow: 45px 18px 0 #f2e8d5;
+  box-shadow: 45px 18px 0 var(--ui-free-bg);
 }
 .auth-card {
-  background: white;
-  border: 1px solid #e6ebe3;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-divider);
   border-radius: 22px;
   padding: 38px;
-  box-shadow: 0 20px 70px #2c49321b;
+  box-shadow: 0 20px 70px var(--ui-shadow-soft);
 }
 .auth-card h2 {
   font-size: 1.9rem;
@@ -1284,14 +1284,15 @@ footer {
     max-height: calc(100dvh - 14px);
     overflow: auto;
     border-radius: 20px 20px 0 0;
-    padding: 0 16px max(16px, env(safe-area-inset-bottom));
+    /* No bottom padding: the sticky actions bar would stop above it and let content show below. */
+    padding: 0 16px;
     overscroll-behavior: contain;
   }
   .dialog-header {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: white;
+    background: var(--ui-surface);
     padding: 18px 0 12px;
   }
   .dialog-header h2 {
@@ -1306,9 +1307,9 @@ footer {
     position: sticky;
     bottom: 0;
     z-index: 2;
-    background: white;
-    border-top: 1px solid #e8eee7;
-    padding: 10px 0 max(6px, env(safe-area-inset-bottom));
+    background: var(--ui-surface);
+    border-top: 1px solid var(--ui-divider);
+    padding: 10px 0 max(16px, env(safe-area-inset-bottom));
   }
   .dialog-actions button {
     min-height: 44px;
@@ -1368,7 +1369,7 @@ footer {
   .mobile-nav {
     justify-content: space-around;
     padding: 6px 12px;
-    border-bottom: 1px solid #e7ebe3;
+    border-bottom: 1px solid var(--ui-divider);
   }
   .mobile-nav button {
     flex: 1;
@@ -1445,8 +1446,8 @@ footer {
 /* Cores aplicadas em todas as telas e nos modais, inclusive em telas pequenas. */
 html[data-theme='dark'] {
   color-scheme: dark;
-  color: #e9f0e8;
-  background: #151d19;
+  color: var(--ui-text);
+  background: var(--ui-page);
 }
 html[data-theme='dark'] p,
 html[data-theme='dark'] .eyebrow,
@@ -1460,7 +1461,7 @@ html[data-theme='dark'] .goal-details small,
 html[data-theme='dark'] .profile-copy small,
 html[data-theme='dark'] .list-empty,
 html[data-theme='dark'] footer {
-  color: #b5c7b6;
+  color: var(--ui-muted);
 }
 html[data-theme='dark'] h1 em,
 html[data-theme='dark'] .brand > span:last-child,
@@ -1471,7 +1472,7 @@ html[data-theme='dark'] .auth-switch,
 html[data-theme='dark'] .dialog-summary button,
 html[data-theme='dark'] .day-edit-action,
 html[data-theme='dark'] .task:hover .task-title {
-  color: #b8dda7;
+  color: var(--ui-accent-text);
 }
 html[data-theme='dark'] .topbar,
 html[data-theme='dark'] .mobile-nav,
@@ -1483,8 +1484,8 @@ html[data-theme='dark'] .empty-state,
 html[data-theme='dark'] .auth-card,
 html[data-theme='dark'] .dialog-header,
 html[data-theme='dark'] .dialog-actions {
-  background: #202d25;
-  border-color: #3d5141;
+  background: var(--ui-surface);
+  border-color: var(--ui-divider);
 }
 html[data-theme='dark'] .sidebar,
 html[data-theme='dark'] .day-heading,
@@ -1492,7 +1493,7 @@ html[data-theme='dark'] .dialog-summary,
 html[data-theme='dark'] .day-goal,
 html[data-theme='dark'] .goal-item,
 html[data-theme='dark'] footer {
-  border-color: #3d5141;
+  border-color: var(--ui-divider);
 }
 html[data-theme='dark'] .profile-corner,
 html[data-theme='dark'] .theme-button,
@@ -1505,9 +1506,9 @@ html[data-theme='dark'] .goal-actions button,
 html[data-theme='dark'] .day-picker button,
 html[data-theme='dark'] .calendar-day,
 html[data-theme='dark'] .decoration {
-  background: #293a2e;
-  border-color: #4a604d;
-  color: #e1ebde;
+  background: var(--ui-control);
+  border-color: var(--ui-control-border);
+  color: var(--ui-text);
 }
 html[data-theme='dark'] .calendar-day:hover,
 html[data-theme='dark'] .calendar-day.is-today,
@@ -1517,9 +1518,9 @@ html[data-theme='dark'] .day-picker button.active,
 html[data-theme='dark'] .theme-button:hover,
 html[data-theme='dark'] .profile-exit:hover,
 html[data-theme='dark'] .dialog-close:hover {
-  background: #36503a;
-  color: #e8f5de;
-  border-color: #8bb57e;
+  background: var(--ui-selected);
+  color: var(--ui-text);
+  border-color: var(--ui-selected-border);
 }
 html[data-theme='dark'] .calendar-day.outside-month {
   opacity: 0.65;
@@ -1531,7 +1532,7 @@ html[data-theme='dark'] .goal-form label,
 html[data-theme='dark'] .goal-form legend,
 html[data-theme='dark'] .auth-card label,
 html[data-theme='dark'] .report-panel label {
-  color: #e2eedf;
+  color: var(--ui-text);
 }
 html[data-theme='dark'] .nav-button,
 html[data-theme='dark'] .mobile-nav button,
@@ -1539,34 +1540,34 @@ html[data-theme='dark'] .profile-exit,
 html[data-theme='dark'] .dialog-close,
 html[data-theme='dark'] .meal-remove,
 html[data-theme='dark'] .meal-option-chip button {
-  color: #b5c7b6;
+  color: var(--ui-muted);
 }
 html[data-theme='dark'] .meal-option-chip,
 html[data-theme='dark'] .goal-icon,
 html[data-theme='dark'] .goal-list h2 span,
 html[data-theme='dark'] .today-pill {
-  background: #314634;
-  border-color: #506c50;
-  color: #d3edcc;
+  background: var(--ui-tint);
+  border-color: var(--ui-tint-border);
+  color: var(--ui-accent-text);
 }
 html[data-theme='dark'] .weekday-meals-card > small,
 html[data-theme='dark'] .report-panel p,
 html[data-theme='dark'] .dialog-summary,
 html[data-theme='dark'] .week-nav {
-  color: #b8cbb8;
+  color: var(--ui-muted);
 }
 html[data-theme='dark'] .goal-icon.alimentacao {
-  background: #513b2b;
-  color: #f2c79b;
+  background: var(--ui-food-bg);
+  color: var(--ui-food);
 }
 html[data-theme='dark'] .goal-icon.outro {
-  background: #2f4236;
-  color: #d4ddd2;
+  background: var(--ui-neutral-tint);
+  color: var(--ui-text);
 }
 html[data-theme='dark'] .small-button {
-  background: #36503a;
-  border-color: #638962;
-  color: #e5f3dd;
+  background: var(--ui-selected);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
 }
 html[data-theme='dark'] .goal-form input:not([type='checkbox']),
 html[data-theme='dark'] .goal-form select,
@@ -1577,13 +1578,13 @@ html[data-theme='dark'] .meal-add input,
 html[data-theme='dark'] .meal-description,
 html[data-theme='dark'] .day-limit-correction input,
 html[data-theme='dark'] .day-note textarea {
-  background: #18231c;
-  border-color: #506451;
-  color: #eff5eb;
+  background: var(--ui-input);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
 }
 html[data-theme='dark'] input::placeholder,
 html[data-theme='dark'] textarea::placeholder {
-  color: #a9baa9;
+  color: var(--ui-muted);
 }
 
 /* Resumo compacto: períodos separados, sem misturar contagens com percentuais. */
@@ -1595,7 +1596,7 @@ html[data-theme='dark'] textarea::placeholder {
 }
 .period-progress-card {
   min-width: 0;
-  border: 1px solid #dce5d7;
+  border: 1px solid var(--ui-divider);
 }
 .period-progress-date {
   display: block;
@@ -1632,7 +1633,7 @@ html[data-theme='dark'] textarea::placeholder {
   max-height: calc(100dvh - 36px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  box-shadow: 0 22px 65px #172b243b;
+  box-shadow: 0 22px 65px var(--ui-shadow-strong);
 }
 .goal-editor-header {
   display: flex;
@@ -1642,9 +1643,9 @@ html[data-theme='dark'] textarea::placeholder {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #fff;
+  background: var(--ui-surface);
   padding: 20px 24px;
-  border-bottom: 1px solid #dfe6dc;
+  border-bottom: 1px solid var(--ui-divider);
 }
 .goal-editor-header h2 {
   font-size: 1.4rem;
@@ -1659,10 +1660,10 @@ html[data-theme='dark'] textarea::placeholder {
   position: sticky;
   bottom: 0;
   z-index: 2;
-  background: #fff;
+  background: var(--ui-surface);
   margin: 0 -24px;
   padding: 16px 24px max(16px, env(safe-area-inset-bottom));
-  border-top: 1px solid #dfe6dc;
+  border-top: 1px solid var(--ui-divider);
 }
 .goal-editor-dialog .form-actions button {
   min-height: 44px;
@@ -1692,7 +1693,7 @@ html[data-theme='dark'] .period-progress-card,
 html[data-theme='dark'] .goal-editor-dialog,
 html[data-theme='dark'] .goal-editor-header,
 html[data-theme='dark'] .goal-editor-dialog .form-actions {
-  color: #e9f0e8;
+  color: var(--ui-text);
 }
 @media (max-width: 720px) {
   .week-layout .progress-overview {
@@ -1806,7 +1807,7 @@ html[data-theme='dark'] .goal-editor-dialog .form-actions {
 
 /* Edição com foco visual e controles consistentes em desktop e celular. */
 .goal-editor-backdrop {
-  background: rgb(5 12 9 / 86%);
+  background: var(--ui-overlay-strong);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
@@ -1830,7 +1831,7 @@ html[data-theme='dark'] .goal-editor-dialog .form-actions {
   height: 22px;
   min-width: 22px;
   flex: 0 0 22px;
-  accent-color: #6e9869;
+  accent-color: var(--ui-brand);
   cursor: pointer;
 }
 .goal-editor-dialog .form-actions .primary-button {
@@ -1866,10 +1867,10 @@ html[data-theme='dark'] .goal-editor-dialog .form-actions {
   flex: none;
 }
 .goal-actions .danger {
-  color: #a73a31;
+  color: var(--ui-danger);
 }
 html[data-theme='dark'] .goal-actions .danger {
-  color: #ffb6a9;
+  color: var(--ui-danger);
 }
 .goal-icon svg {
   width: 22px;
